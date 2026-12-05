@@ -42,12 +42,12 @@ erDiagram
         date datadevolucao
         date dataretirada
         string tipoalocacao
-        string tiporetirada
     }
 
     FILAALOCACAO {
-        int idclinte PK, FK
-        int idobra PK, FK
+        int idFila PK
+        int idclinte FK
+        int idobra FK
         date dataaviso
         string tipoobra
     }
