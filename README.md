@@ -1,3 +1,70 @@
+
+## Rotas
+#### Autenticação
+
+| Rota | Método | Permissão / Observação |
+| :--- | :---: | :--- |
+| `/login` | `POST` | |
+| `/logout` | `POST` | |
+
+#### Usuário
+
+| Rota | Método | Permissão / Observação |
+| :--- | :---: | :--- |
+| `/cadastrar` | `POST` | |
+| `/perfil/id` | `GET` | |
+| `/perfil/id` | `PUT` | |
+| `/perfil/locacao/id` | `GET` | |
+| `/perfil/fila/id` | `GET` | |
+| `/perfil/desativar/id` | `PUT` | |
+
+#### Obra
+
+| Rota | Método | Permissão / Observação |
+| :--- | :---: | :--- |
+| `/obras` | `GET` | |
+| `/obra/` | `POST` | Administrador |
+| `/obra/id` | `GET` | |
+| `/obra/` | `PUT` | Administrador |
+| `/obra/fila/id` | `GET` | |
+| `/obra/locacao/id` | `GET` | |
+| `/obra/inativar/id` | `PUT` | |
+| `/obra/livro/id` | `GET` | |
+
+#### Livro
+
+| Rota | Método | Permissão / Observação |
+| :--- | :---: | :--- |
+| `/livros` | `GET` | |
+| `/livro/id` | `GET` | |
+| `/livro/` | `POST` | Administrador |
+| `/livro/` | `PUT` | Administrador |
+
+#### Alocação
+
+| Rota | Método | Permissão / Observação |
+| :--- | :---: | :--- |
+| `/alocacoes` | `GET` | |
+| `/alocacao/id` | `GET` | |
+| `/alocar` | `POST` | |
+| `/alocar/renovar` | `POST` | |
+| `/alocar/devolver` | `POST` | |
+
+#### Fila
+
+| Rota | Método | Permissão / Observação |
+| :--- | :---: | :--- |
+| `/fila/idLivro` | `POST` | |
+
+#### Relatório
+
+| Rota | Método | Permissão / Observação |
+| :--- | :---: | :--- |
+| `/relatório/livro-mais-alugado` | `GET` | |
+| `/relatório/usuarios-ativos` | `GET` | |
+| `/relatório/inadimplencia` | `GET` | |
+| `/relatório/movimentacao` | `GET` | |
+
 ## Modelo Entidade-Relacionamento (MER)
 ```mermaid
 erDiagram
@@ -42,12 +109,12 @@ erDiagram
         date datadevolucao
         date dataretirada
         string tipoalocacao
-        string tiporetirada
     }
 
     FILAALOCACAO {
-        int idclinte PK, FK
-        int idobra PK, FK
+        int idFila PK
+        int idclinte FK
+        int idobra FK
         date dataaviso
         string tipoobra
     }
