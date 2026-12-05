@@ -7,23 +7,23 @@ import org.springframework.stereotype.Service;
 @Service
 public class LivroService {
 
-    public ResponseEntity<Object> listarTodos() {
-        return ResponseEntity.ok("Lista de todos os exemplares de livros");
+    public Livro listarTodos() {
+        return null;
     }
 
-    public ResponseEntity<Object> buscarPorId(Long id) {
-        return ResponseEntity.ok("Exemplar do livro encontrado para o ID: " + id);
+    public Livro buscarPorId(Long id) {
+        return null;
     }
 
-    public ResponseEntity<Object> salvar(Livro livro) {
-        return ResponseEntity.status(201).body("Exemplar de livro cadastrado com sucesso");
+    public Livro salvar(Livro livro) {
+        return null;
     }
 
-    public ResponseEntity<Object> atualizar(Livro livro) {
-        return ResponseEntity.ok("Exemplar do livro atualizado com sucesso");
+    public Livro atualizar(Livro livro) {
+        return null;
     }
 
-    public ResponseEntity<Object> listarPorObra(Long idObra) {
-        return ResponseEntity.ok("Lista de exemplares (livros) associados à Obra: " + idObra);
+    public Livro listarPorObra(Long idObra) {
+        return null;
     }
 }

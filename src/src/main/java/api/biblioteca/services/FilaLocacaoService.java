@@ -1,21 +1,24 @@
 package api.biblioteca.services;
 
 import api.biblioteca.controllers.FilaController.EntrarFilaRequest;
+import api.biblioteca.models.FilaLocacao;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class FilaLocacaoService {
 
-    public ResponseEntity<Object> listarPorObra(Long idObra) {
-        return ResponseEntity.ok("Fila de espera para a Obra ID: " + idObra);
+    public List<FilaLocacao> listarPorObra(int idObra) {
+        return null;
     }
 
-    public ResponseEntity<Object> listarPorUsuario(Long idUsuario) {
-        return ResponseEntity.ok("Fila de espera associada ao Usuário ID: " + idUsuario);
+    public FilaLocacao listarPorUsuario(int idUsuario) {
+        return null;
     }
 
-    public ResponseEntity<Object> entrarFilaPorLivro(Long idLivro, EntrarFilaRequest request) {
-        return ResponseEntity.status(201).body("Usuário " + request.idCliente() + " inserido na fila para o Livro ID: " + idLivro);
+    public FilaLocacao entrarFilaPorLivro(int idLivro, EntrarFilaRequest request) {
+        return null;
     }
 }

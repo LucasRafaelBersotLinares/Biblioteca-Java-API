@@ -1,32 +1,53 @@
 package api.biblioteca.controllers;
 
 import api.biblioteca.models.Livro;
+import api.biblioteca.services.LivroService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 public class LivroController {
 
+    private final LivroService livroService;
+
+    public LivroController(LivroService livroService) {
+        this.livroService = livroService;
+    }
+
     @GetMapping("/livros")
-    public ResponseEntity<List<Livro>> listarLivros() {
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<?> listarLivros() {
+        try {
+            return ResponseEntity.ok(livroService.listarTodos());
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 
     @GetMapping("/livro/{id}")
-    public ResponseEntity<Livro> buscarLivroPorId(@PathVariable Long id) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<?> buscarLivroPorId(@PathVariable Long id) {
+        try {
+            return ResponseEntity.ok(livroService.buscarPorId(id));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        }
     }
 
     @PostMapping("/livro/")
-    public ResponseEntity<Livro> criarLivro(@RequestBody Livro livro) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<?> criarLivro(@RequestBody Livro livro) {
+        try {
+            return ResponseEntity.status(HttpStatus.CREATED).body(livroService.salvar(livro));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 
     @PutMapping("/livro/")
-    public ResponseEntity<Livro> atualizarLivro(@RequestBody Livro livro) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<?> atualizarLivro(@RequestBody Livro livro) {
+        try {
+            return ResponseEntity.ok(livroService.atualizar(livro));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 }

@@ -1,6 +1,7 @@
 package api.biblioteca.controllers;
 
 import api.biblioteca.models.Locacao;
+import api.biblioteca.services.LocacaoService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -10,30 +11,61 @@ import java.util.List;
 @RestController
 public class AlocacaoController {
 
+    private final LocacaoService locacaoService;
+
+    public AlocacaoController(LocacaoService locacaoService) {
+        this.locacaoService = locacaoService;
+    }
+
     public record AlocarRequest(Long idCliente, Long idLivro, String tipoAlocacao, String tipoRetirada) {}
 
     @GetMapping("/alocacoes")
-    public ResponseEntity<List<Locacao>> listarAlocacoes() {
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<?> listarAlocacoes() {
+        try {
+            List<Locacao> locacoes = locacaoService.listarTodas();
+            return ResponseEntity.ok(locacoes);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 
     @GetMapping("/alocacao/{id}")
-    public ResponseEntity<Locacao> buscarAlocacaoPorId(@PathVariable Long id) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<?> buscarAlocacaoPorId(@PathVariable Long id) {
+        try {
+            Locacao locacao = locacaoService.buscarPorId(id);
+            return ResponseEntity.ok(locacao);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        }
     }
 
     @PostMapping("/alocar")
-    public ResponseEntity<Locacao> alocar(@RequestBody AlocarRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<?> alocar(@RequestBody AlocarRequest request) {
+        try {
+            Locacao locacao = locacaoService.alocar(request);
+            return ResponseEntity.status(HttpStatus.CREATED).body(locacao);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 
     @PostMapping("/alocar/renovar")
-    public ResponseEntity<Locacao> renovar(@RequestBody int id) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<?> renovar(@RequestBody int id) {
+        try {
+            Locacao locacao = locacaoService.renovar(id);
+            return ResponseEntity.ok(locacao);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 
     @PostMapping("/alocar/devolver")
-    public ResponseEntity<Locacao> devolver(@RequestBody int id) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<?> devolver(@RequestBody int id) {
+        try {
+            Locacao locacao = locacaoService.devolver(id);
+            return ResponseEntity.ok(locacao);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 }

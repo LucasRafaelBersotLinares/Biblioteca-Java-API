@@ -7,19 +7,19 @@ import org.springframework.stereotype.Service;
 @Service
 public class UsuarioService {
 
-    public ResponseEntity<Object> cadastrar(Usuario usuario) {
-        return ResponseEntity.status(201).body("Usuário cadastrado com sucesso: " + usuario.getNome());
+    public Usuario cadastrar(Usuario usuario) {
+        return null;
     }
 
-    public ResponseEntity<Object> buscarPorId(int id) {
-        return ResponseEntity.ok("Perfil do usuário ID: " + id);
+    public Usuario buscarPorId(int id) {
+        return null;
     }
 
-    public ResponseEntity<Object> atualizarPerfil(int id, Usuario request) {
-        return ResponseEntity.ok("Perfil do usuário ");
+    public Usuario atualizarPerfil(int id, Usuario request) {
+        return null;
     }
 
-    public ResponseEntity<Object> desativarPerfil(int id) {
-        return ResponseEntity.ok("Perfil do usuário " + id + " desativado com sucesso");
+    public Usuario desativarPerfil(int id) {
+        return null;
     }
 }

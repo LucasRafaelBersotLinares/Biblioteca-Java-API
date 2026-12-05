@@ -1,55 +1,101 @@
 package api.biblioteca.controllers;
-
-import api.biblioteca.models.FilaLocacao;
-import api.biblioteca.models.Livro;
-import api.biblioteca.models.Locacao;
 import api.biblioteca.models.Obra;
+import api.biblioteca.services.FilaLocacaoService;
+import api.biblioteca.services.LivroService;
+import api.biblioteca.services.LocacaoService;
+import api.biblioteca.services.ObraService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 public class ObraController {
 
+    private final ObraService obraService;
+    private final FilaLocacaoService filaLocacaoService;
+    private final LocacaoService locacaoService;
+    private final LivroService livroService;
+
+    public ObraController(
+            ObraService obraService,
+            FilaLocacaoService filaLocacaoService,
+            LocacaoService locacaoService,
+            LivroService livroService) {
+        this.obraService = obraService;
+        this.filaLocacaoService = filaLocacaoService;
+        this.locacaoService = locacaoService;
+        this.livroService = livroService;
+    }
+
     @GetMapping("/obras")
-    public ResponseEntity<List<Obra>> listarObras() {
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<?> listarObras() {
+        try {
+            return ResponseEntity.ok(obraService.listarTodas());
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 
     @PostMapping("/obra/")
-    public ResponseEntity<Obra> criarObra(@RequestBody Obra obra) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<?> criarObra(@RequestBody Obra obra) {
+        try {
+            return ResponseEntity.status(HttpStatus.CREATED).body(obraService.salvar(obra));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 
     @GetMapping("/obra/{id}")
-    public ResponseEntity<Obra> buscarObraPorId(@PathVariable Long id) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<?> buscarObraPorId(@PathVariable Long id) {
+        try {
+            return ResponseEntity.ok(obraService.buscarPorId(id));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        }
     }
 
     @PutMapping("/obra/")
-    public ResponseEntity<Obra> atualizarObra(@RequestBody Obra obra) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<?> atualizarObra(@RequestBody Obra obra) {
+        try {
+            return ResponseEntity.ok(obraService.atualizar(obra));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 
     @GetMapping("/obra/fila/{id}")
-    public ResponseEntity<List<FilaLocacao>> listarFilaDaObra(@PathVariable Long id) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<?> listarFilaDaObra(@PathVariable int id) {
+        try {
+            return ResponseEntity.ok(filaLocacaoService.listarPorObra(id));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 
     @GetMapping("/obra/locacao/{id}")
-    public ResponseEntity<List<Locacao>> listarLocacoesDaObra(@PathVariable Long id) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<?> listarLocacoesDaObra(@PathVariable Long id) {
+        try {
+            return ResponseEntity.ok(locacaoService.listarPorObra(id));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 
     @PutMapping("/obra/inativar/{id}")
-    public ResponseEntity<Obra> inativarObra(@PathVariable Long id) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<?> inativarObra(@PathVariable Long id) {
+        try {
+            return ResponseEntity.ok(obraService.inativar(id));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 
     @GetMapping("/obra/livro/{id}")
-    public ResponseEntity<List<Livro>> listarLivrosDaObra(@PathVariable Long id) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(null);
+    public ResponseEntity<?> listarLivrosDaObra(@PathVariable Long id) {
+        try {
+            return ResponseEntity.ok(livroService.listarPorObra(id));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 }
