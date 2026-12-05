@@ -11,6 +11,7 @@ public class Usuario {
     private String telefone;
     private String token;
     private TipoUsuario tipoUsuario;
+    private boolean ativo;
 
     private List<Locacao> locacoes = new ArrayList<>();
     private List<FilaLocacao> filasReserva = new ArrayList<>();
@@ -22,6 +23,7 @@ public class Usuario {
         this.senha = senha;
         this.token = token;
         this.tipoUsuario = tipoUsuario;
+        this.ativo = true;
     }
 
     public int getIdUsuario() {

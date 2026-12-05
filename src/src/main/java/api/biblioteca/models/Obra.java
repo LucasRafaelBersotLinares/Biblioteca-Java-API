@@ -5,6 +5,7 @@ import java.util.List;
 
 public class Obra {
     private int idObra;
+    private boolean ativo;
     private String titulo;
     private String autor;
     private String editora;
@@ -23,6 +24,7 @@ public class Obra {
     public Obra(int idObra, String titulo, String autor, String editora, int anoDePublicacao, String isbn, String sinopse, String capa, String categoria, int quantidadeFisica, int quantidadeDigital, double multa) {
         this.idObra = idObra;
         this.titulo = titulo;
+        this.ativo = true;
         this.autor = autor;
         this.editora = editora;
         this.anoDePublicacao = anoDePublicacao;
