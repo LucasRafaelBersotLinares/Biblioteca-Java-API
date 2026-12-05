@@ -1,20 +1,26 @@
 package api.biblioteca.models;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Obra {
-    private Long idObra;
+    private int idObra;
     private String titulo;
     private String autor;
     private String editora;
-    private Integer anoDePublicacao;
+    private int anoDePublicacao;
     private String isbn;
     private String sinopse;
     private String capa;
     private String categoria;
-    private Integer quantidadeFisica;
-    private Integer quantidadeDigital;
-    private decimal multa;
+    private int quantidadeFisica;
+    private int quantidadeDigital;
+    private double multa;
 
-    public Obra(Long idObra, String titulo, String autor, String editora, Integer anoDePublicacao, String isbn, String sinopse, String capa, String categoria, Integer quantidadeFisica, Integer quantidadeDigital, BigDecimal multa) {
+    private List<FilaLocacao> filaEspera = new ArrayList<>();
+    private List<Livro> exemplares = new ArrayList<>();
+
+    public Obra(int idObra, String titulo, String autor, String editora, int anoDePublicacao, String isbn, String sinopse, String capa, String categoria, int quantidadeFisica, int quantidadeDigital, double multa) {
         this.idObra = idObra;
         this.titulo = titulo;
         this.autor = autor;
@@ -29,11 +35,11 @@ public class Obra {
         this.multa = multa;
     }
 
-    public Long getIdObra() {
+    public int getIdObra() {
         return idObra;
     }
 
-    public void setIdObra(Long idObra) {
+    public void setIdObra(int idObra) {
         this.idObra = idObra;
     }
 
@@ -117,11 +123,11 @@ public class Obra {
         this.quantidadeDigital = quantidadeDigital;
     }
 
-    public BigDecimal getMulta() {
+    public double getMulta() {
         return multa;
     }
 
-    public void setMulta(BigDecimal multa) {
+    public void setMulta(double multa) {
         this.multa = multa;
     }
 

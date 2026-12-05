@@ -1,16 +1,21 @@
 package api.biblioteca.models;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Usuario {
     private int idUsuario;
     private String email;
     private String senha;
     private String nome;
     private String telefone;
-    private boolean adm;
+    private String token;
     private TipoUsuario tipoUsuario;
 
+    private List<Locacao> locacoes = new ArrayList<>();
+    private List<FilaLocacao> filasReserva = new ArrayList<>();
 
-    public Usuario(Long idUsuario, String nome, String email, String senha, String token, TipoUsuario tipoUsuario) {
+    public Usuario(int idUsuario, String nome, String email, String senha, String token, TipoUsuario tipoUsuario) {
         this.idUsuario = idUsuario;
         this.nome = nome;
         this.email = email;
@@ -19,11 +24,11 @@ public class Usuario {
         this.tipoUsuario = tipoUsuario;
     }
 
-    public Long getIdUsuario() {
+    public int getIdUsuario() {
         return idUsuario;
     }
 
-    public void setIdUsuario(Long idUsuario) {
+    public void setIdUsuario(int idUsuario) {
         this.idUsuario = idUsuario;
     }
 

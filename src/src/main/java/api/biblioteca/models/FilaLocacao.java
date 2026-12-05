@@ -1,26 +1,23 @@
 package api.biblioteca.models;
 
 public class FilaLocacao {
-    private number FilaLocacaoId;
+    private int filaLocacaoId;
     private Usuario cliente;
     private Obra obra;
-    private LocalDate dataAviso;
+    private int dataAviso;
     private String tipoObra;
 
-    public FilaLocacao(Usuario cliente, Obra obra, LocalDate dataAviso, String tipoObra) {
+    public FilaLocacao(Usuario cliente, Obra obra, int dataAviso, String tipoObra) {
         this.cliente = cliente;
         this.obra = obra;
         this.dataAviso = dataAviso;
         this.tipoObra = tipoObra;
     }
 
-    public FilaLocacaoId getId() {
-        return id;
+    public int getId() {
+        return filaLocacaoId;
     }
 
-    public void setId(FilaLocacaoId id) {
-        this.id = id;
-    }
 
     public Usuario getCliente() {
         return cliente;
@@ -38,11 +35,11 @@ public class FilaLocacao {
         this.obra = obra;
     }
 
-    public LocalDate getDataAviso() {
+    public int getDataAviso() {
         return dataAviso;
     }
 
-    public void setDataAviso(LocalDate dataAviso) {
+    public void setDataAviso(int dataAviso) {
         this.dataAviso = dataAviso;
     }
 

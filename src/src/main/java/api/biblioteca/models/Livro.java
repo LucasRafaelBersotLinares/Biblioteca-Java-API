@@ -1,23 +1,23 @@
 package api.biblioteca.models;
 
 public class Livro {
-    private Long idLivro;
+    private int idLivro;
     private Obra obra;
     private TipoLivro tipoLivro;
     private StatusLivro status;
 
-    public Livro(Long idLivro, Obra obra, TipoLivro tipoLivro, StatusLivro status) {
+    public Livro(int idLivro, Obra obra, TipoLivro tipoLivro, StatusLivro status) {
         this.idLivro = idLivro;
         this.obra = obra;
         this.tipoLivro = tipoLivro;
         this.status = status;
     }
 
-    public Long getIdLivro() {
+    public int getIdLivro() {
         return idLivro;
     }
 
-    public void setIdLivro(Long idLivro) {
+    public void setIdLivro(int idLivro) {
         this.idLivro = idLivro;
     }
 

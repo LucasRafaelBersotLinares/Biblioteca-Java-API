@@ -2,20 +2,17 @@ package api.biblioteca.models;
 
 public class Locacao {
 
-    private String tipoTirada;
     private Long idLocacao;
     private Usuario cliente;
     private Livro livro;
-    private LocalDate dataLocacao;
+    private int dataLocacao;
     private Integer numeroRenovacao;
-    private LocalDate dataPrevistaDevolucao;
-    private LocalDate dataDevolucao;
-    private LocalDate dataRetirada;
+    private int dataPrevistaDevolucao;
+    private int dataDevolucao;
+    private int dataRetirada;
     private String tipoAlocacao;
-    private String tipoRetirada;
 
-
-    public Locacao(Long idLocacao, Usuario cliente, Livro livro, LocalDate dataLocacao, Integer numeroRenovacao, LocalDate dataPrevistaDevolucao, LocalDate dataDevolucao, LocalDate dataRetirada, String tipoAlocacao, String tipoRetirada) {
+    public Locacao(Long idLocacao, Usuario cliente, Livro livro, int dataLocacao, Integer numeroRenovacao, int dataPrevistaDevolucao, int dataDevolucao, int dataRetirada, String tipoAlocacao, String tipoRetirada) {
         this.idLocacao = idLocacao;
         this.cliente = cliente;
         this.livro = livro;
@@ -25,7 +22,6 @@ public class Locacao {
         this.dataDevolucao = dataDevolucao;
         this.dataRetirada = dataRetirada;
         this.tipoAlocacao = tipoAlocacao;
-        this.tipoTirade = tipoRetirada;
     }
 
     public Long getIdLocacao() {
@@ -52,11 +48,11 @@ public class Locacao {
         this.livro = livro;
     }
 
-    public LocalDate getDataLocacao() {
+    public int getDataLocacao() {
         return dataLocacao;
     }
 
-    public void setDataLocacao(LocalDate dataLocacao) {
+    public void setDataLocacao(int dataLocacao) {
         this.dataLocacao = dataLocacao;
     }
 
@@ -68,27 +64,27 @@ public class Locacao {
         this.numeroRenovacao = numeroRenovacao;
     }
 
-    public LocalDate getDataPrevistaDevolucao() {
+    public int getDataPrevistaDevolucao() {
         return dataPrevistaDevolucao;
     }
 
-    public void setDataPrevistaDevolucao(LocalDate dataPrevistaDevolucao) {
+    public void setDataPrevistaDevolucao(int dataPrevistaDevolucao) {
         this.dataPrevistaDevolucao = dataPrevistaDevolucao;
     }
 
-    public LocalDate getDataDevolucao() {
+    public int getDataDevolucao() {
         return dataDevolucao;
     }
 
-    public void setDataDevolucao(LocalDate dataDevolucao) {
+    public void setDataDevolucao(int dataDevolucao) {
         this.dataDevolucao = dataDevolucao;
     }
 
-    public LocalDate getDataRetirada() {
+    public int getDataRetirada() {
         return dataRetirada;
     }
 
-    public void setDataRetirada(LocalDate dataRetirada) {
+    public void setDataRetirada(int dataRetirada) {
         this.dataRetirada = dataRetirada;
     }
 
@@ -100,11 +96,4 @@ public class Locacao {
         this.tipoAlocacao = tipoAlocacao;
     }
 
-    public String getTipoRetirada() {
-        return tipoTirade;
-    }
-
-    public void setTipoRetirada(String tipoRetirada) {
-        this.tipoTirade = tipoRetirada;
-    }
 }
