@@ -1,23 +1,54 @@
 package api.biblioteca.models;
 
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@Table(name = "Usuario")
 public class Usuario {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column
     private int idUsuario;
-    private String email;
-    private String senha;
-    private String nome;
-    private String telefone;
-    private String token;
-    private TipoUsuario tipoUsuario;
-    private boolean ativo;
 
+    @NotBlank(message = "Deve passar o email.")
+    @Email(message = "Deve ter um email com o formato aceito.")
+    @Column(nullable = false, unique = true)
+    private String email;
+
+    @NotBlank(message = "Deve passar a senha.")
+    @Column(nullable = false)
+    private String senha;
+
+    @NotBlank(message = "Deve passar o nome.")
+    @Column(nullable = false)
+    private String nome;
+
+    @Column(unique = true)
+    private String token;
+
+    @NotNull(message = "Deve passar algum valor no tipo de Usuario: ADMINISTRADOR, OPERADOR, CLIENTE.")
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private TipoUsuario tipoUsuario;
+
+    @Column(nullable = false)
+    private boolean ativo = true;
+
+    @OneToMany(mappedBy = "usuario")
     private List<Locacao> locacoes = new ArrayList<>();
+
+    @OneToMany(mappedBy = "usuario")
     private List<FilaLocacao> filasReserva = new ArrayList<>();
 
-    public Usuario(int idUsuario, String nome, String email, String senha, String token, TipoUsuario tipoUsuario) {
-        this.idUsuario = idUsuario;
+    public Usuario(){}
+
+    public Usuario(String nome, String email, String senha, String token, TipoUsuario tipoUsuario) {
         this.nome = nome;
         this.email = email;
         this.senha = senha;
@@ -75,7 +106,7 @@ public class Usuario {
     }
 
     public List<Locacao> getLocacoes() {
-        return locacoes;
+       return locacoes;
     }
 
     public void setLocacoes(List<Locacao> locacoes) {

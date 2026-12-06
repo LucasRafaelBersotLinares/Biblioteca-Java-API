@@ -1,14 +1,35 @@
 package api.biblioteca.models;
 
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+
+@Entity
+@Table(name = "FilaLocacao")
 public class FilaLocacao {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column
     private int filaLocacaoId;
-    private Usuario cliente;
+
+    @ManyToOne
+    @JoinColumn(name = "idUsuario", nullable = false)
+    private Usuario usuario;
+
+    @ManyToOne
+    @JoinColumn(name = "idObra", nullable = false)
     private Obra obra;
+
+    @Column
     private int dataAviso;
+
+    @NotBlank(message = "Fila locacao precisa ter um tipo definido.")
+    @Column
     private String tipoObra;
 
-    public FilaLocacao(Usuario cliente, Obra obra, int dataAviso, String tipoObra) {
-        this.cliente = cliente;
+    public FilaLocacao(){}
+
+    public FilaLocacao(Usuario usuario, Obra obra, int dataAviso, String tipoObra) {
+        this.usuario = usuario;
         this.obra = obra;
         this.dataAviso = dataAviso;
         this.tipoObra = tipoObra;
@@ -19,12 +40,12 @@ public class FilaLocacao {
     }
 
 
-    public Usuario getCliente() {
-        return cliente;
+    public Usuario getUsuario() {
+        return usuario;
     }
 
-    public void setCliente(Usuario cliente) {
-        this.cliente = cliente;
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 
     public Obra getObra() {

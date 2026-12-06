@@ -1,25 +1,75 @@
 package api.biblioteca.models;
 
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@Table(name = "Obra")
 public class Obra {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column
     private int idObra;
-    private boolean ativo;
+
+    @NotBlank(message = "Obra precisa ter titulo.")
+    @Column(nullable = false, unique = true)
     private String titulo;
+
+    @NotBlank(message = "Obra precisa ter autor.")
+    @Column(nullable = false)
     private String autor;
+
+    @NotBlank(message = "Obra precisa ter editora.")
+    @Column(nullable = false)
     private String editora;
+
+    @NotNull(message = "Obra precisa ter ano de publicacao.")
+    @Column(nullable = false)
     private int anoDePublicacao;
+
+    @NotBlank(message = "Obra precisa ter ISBN.")
+    @Column(nullable = false, unique = true)
     private String isbn;
+
+    @NotBlank(message = "Obra precisa ter sinopse.")
+    @Column(nullable = false)
     private String sinopse;
+
+    @NotBlank(message = "Obra precisa ter capa.")
+    @Column(nullable = false)
     private String capa;
+
+    @NotBlank(message = "Obra precisa ter categoria.")
+    @Column(nullable = false)
     private String categoria;
+
+    @NotNull(message = "Obra precisa ter uma quantidade de obras fisicas, nem que seja zero.")
+    @Column(nullable = false)
     private int quantidadeFisica;
+
+    @NotNull(message = "Obra precisa ter uma quantidade de obras digitais, nem que seja zero.")
+    @Column(nullable = false)
     private int quantidadeDigital;
+
+    @NotNull(message = "Obra precisa ter uma valor pre-definido para multa.")
+    @Column(nullable = false)
     private double multa;
 
+    @Column(nullable = false)
+    private boolean ativo = true;
+
+    @OneToMany(mappedBy = "obra")
     private List<FilaLocacao> filaEspera = new ArrayList<>();
+
+    @OneToMany(mappedBy = "obra")
     private List<Livro> exemplares = new ArrayList<>();
+
+    public Obra(){}
 
     public Obra(int idObra, String titulo, String autor, String editora, int anoDePublicacao, String isbn, String sinopse, String capa, String categoria, int quantidadeFisica, int quantidadeDigital, double multa) {
         this.idObra = idObra;

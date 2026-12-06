@@ -1,20 +1,53 @@
 package api.biblioteca.models;
 
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+@Entity
+@Table(name = "Locacao")
 public class Locacao {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column
     private Long idLocacao;
-    private Usuario cliente;
+
+    @ManyToOne
+    @JoinColumn(name = "idUsuario", nullable = false)
+    private Usuario usuario;
+
+    @ManyToOne
+    @JoinColumn(name = "idLivro", nullable = false)
     private Livro livro;
+
+    @NotNull(message = "Locacao precisa ter uma data.")
+    @Column
     private int dataLocacao;
+
+    @NotNull(message = "Locacao precisa ter um numero de renovacao.")
+    @Column
     private Integer numeroRenovacao;
+
+    @NotNull(message = "Locacao precisa ter uma data de devolucao prevista.")
+    @Column
     private int dataPrevistaDevolucao;
+
+    @Column
     private int dataDevolucao;
+
+    @Column
     private int dataRetirada;
+
+    @NotBlank(message = "Locacao precisa ter um tipo definido.")
+    @Column(nullable = false)
     private String tipoAlocacao;
 
-    public Locacao(Long idLocacao, Usuario cliente, Livro livro, int dataLocacao, Integer numeroRenovacao, int dataPrevistaDevolucao, int dataDevolucao, int dataRetirada, String tipoAlocacao, String tipoRetirada) {
+    public Locacao(){}
+
+    public Locacao(Long idLocacao, Usuario usuario, Livro livro, int dataLocacao, Integer numeroRenovacao, int dataPrevistaDevolucao, int dataDevolucao, int dataRetirada, String tipoAlocacao, String tipoRetirada) {
         this.idLocacao = idLocacao;
-        this.cliente = cliente;
+        this.usuario = usuario;
         this.livro = livro;
         this.dataLocacao = dataLocacao;
         this.numeroRenovacao = numeroRenovacao;
@@ -32,12 +65,12 @@ public class Locacao {
         this.idLocacao = idLocacao;
     }
 
-    public Usuario getCliente() {
-        return cliente;
+    public Usuario getUsuario() {
+        return usuario;
     }
 
-    public void setCliente(Usuario cliente) {
-        this.cliente = cliente;
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 
     public Livro getLivro() {

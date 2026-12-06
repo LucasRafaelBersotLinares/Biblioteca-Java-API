@@ -8,16 +8,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
+@RequestMapping("/api/usuario")
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
     private final LocacaoService locacaoService;
     private final FilaLocacaoService filaLocacaoService;
 
-    public UsuarioController(
-            UsuarioService usuarioService,
-            LocacaoService locacaoService,
-            FilaLocacaoService filaLocacaoService) {
+    public UsuarioController(UsuarioService usuarioService, LocacaoService locacaoService, FilaLocacaoService filaLocacaoService) {
         this.usuarioService = usuarioService;
         this.locacaoService = locacaoService;
         this.filaLocacaoService = filaLocacaoService;
