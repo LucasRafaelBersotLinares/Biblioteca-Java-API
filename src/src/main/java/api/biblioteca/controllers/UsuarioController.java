@@ -3,6 +3,7 @@ import api.biblioteca.models.Usuario;
 import api.biblioteca.services.FilaLocacaoService;
 import api.biblioteca.services.LocacaoService;
 import api.biblioteca.services.UsuarioService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +23,7 @@ public class UsuarioController {
     }
 
     @PostMapping("/cadastrar")
-    public ResponseEntity<?> cadastrar(@RequestBody Usuario usuario) {
+    public ResponseEntity<?> cadastrar(@Valid @RequestBody Usuario usuario) {
         try {
             return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.cadastrar(usuario));
         } catch (Exception e) {

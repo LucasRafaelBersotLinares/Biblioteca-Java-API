@@ -18,7 +18,7 @@ public class UsuarioService {
         this.usuarioRepository = usuarioRepository;
     }
 
-    public Usuario cadastrar(@Valid Usuario usuario) {
+    public Usuario cadastrar(Usuario usuario) {
         if(usuarioRepository.existsByEmail(usuario.getEmail())){
             throw new IllegalArgumentException("Ja existe um usuario cadastrado com esse email.");
         }

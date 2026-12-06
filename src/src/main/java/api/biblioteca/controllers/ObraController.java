@@ -4,11 +4,13 @@ import api.biblioteca.services.FilaLocacaoService;
 import api.biblioteca.services.LivroService;
 import api.biblioteca.services.LocacaoService;
 import api.biblioteca.services.ObraService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
+@RequestMapping("/api")
 public class ObraController {
 
     private final ObraService obraService;
@@ -16,11 +18,7 @@ public class ObraController {
     private final LocacaoService locacaoService;
     private final LivroService livroService;
 
-    public ObraController(
-            ObraService obraService,
-            FilaLocacaoService filaLocacaoService,
-            LocacaoService locacaoService,
-            LivroService livroService) {
+    public ObraController(ObraService obraService, FilaLocacaoService filaLocacaoService, LocacaoService locacaoService, LivroService livroService) {
         this.obraService = obraService;
         this.filaLocacaoService = filaLocacaoService;
         this.locacaoService = locacaoService;
@@ -37,7 +35,7 @@ public class ObraController {
     }
 
     @PostMapping("/obra/")
-    public ResponseEntity<?> criarObra(@RequestBody Obra obra) {
+    public ResponseEntity<?> criarObra(@Valid @RequestBody Obra obra) {
         try {
             return ResponseEntity.status(HttpStatus.CREATED).body(obraService.salvar(obra));
         } catch (Exception e) {
@@ -46,7 +44,7 @@ public class ObraController {
     }
 
     @GetMapping("/obra/{id}")
-    public ResponseEntity<?> buscarObraPorId(@PathVariable Long id) {
+    public ResponseEntity<?> buscarObraPorId(@PathVariable Integer id) {
         try {
             return ResponseEntity.ok(obraService.buscarPorId(id));
         } catch (Exception e) {
@@ -55,7 +53,7 @@ public class ObraController {
     }
 
     @PutMapping("/obra/")
-    public ResponseEntity<?> atualizarObra(@RequestBody Obra obra) {
+    public ResponseEntity<?> atualizarObra(@Valid @RequestBody Obra obra) {
         try {
             return ResponseEntity.ok(obraService.atualizar(obra));
         } catch (Exception e) {
@@ -82,7 +80,7 @@ public class ObraController {
     }
 
     @PutMapping("/obra/inativar/{id}")
-    public ResponseEntity<?> inativarObra(@PathVariable Long id) {
+    public ResponseEntity<?> inativarObra(@PathVariable Integer id) {
         try {
             return ResponseEntity.ok(obraService.inativar(id));
         } catch (Exception e) {

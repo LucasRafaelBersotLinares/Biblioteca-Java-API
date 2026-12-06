@@ -30,7 +30,7 @@ public class Obra {
 
     @NotNull(message = "Obra precisa ter ano de publicacao.")
     @Column(nullable = false)
-    private int anoDePublicacao;
+    private Integer anoDePublicacao;
 
     @NotBlank(message = "Obra precisa ter ISBN.")
     @Column(nullable = false, unique = true)
@@ -50,11 +50,11 @@ public class Obra {
 
     @NotNull(message = "Obra precisa ter uma quantidade de obras fisicas, nem que seja zero.")
     @Column(nullable = false)
-    private int quantidadeFisica;
+    private Integer quantidadeFisica;
 
     @NotNull(message = "Obra precisa ter uma quantidade de obras digitais, nem que seja zero.")
     @Column(nullable = false)
-    private int quantidadeDigital;
+    private Integer quantidadeDigital;
 
     @NotNull(message = "Obra precisa ter uma valor pre-definido para multa.")
     @Column(nullable = false)
@@ -71,8 +71,7 @@ public class Obra {
 
     public Obra(){}
 
-    public Obra(int idObra, String titulo, String autor, String editora, int anoDePublicacao, String isbn, String sinopse, String capa, String categoria, int quantidadeFisica, int quantidadeDigital, double multa) {
-        this.idObra = idObra;
+    public Obra(String titulo, String autor, String editora, Integer anoDePublicacao, String isbn, String sinopse, String capa, String categoria, Integer quantidadeFisica, Integer quantidadeDigital, double multa) {
         this.titulo = titulo;
         this.ativo = true;
         this.autor = autor;
@@ -85,6 +84,14 @@ public class Obra {
         this.quantidadeFisica = quantidadeFisica;
         this.quantidadeDigital = quantidadeDigital;
         this.multa = multa;
+    }
+
+    public boolean isAtivo() {
+        return ativo;
+    }
+
+    public void setAtivo(boolean ativo) {
+        this.ativo = ativo;
     }
 
     public int getIdObra() {
