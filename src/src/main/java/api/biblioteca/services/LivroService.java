@@ -1,18 +1,21 @@
 package api.biblioteca.services;
 
 import api.biblioteca.models.Livro;
+import api.biblioteca.models.Obra;
 import api.biblioteca.repositories.LivroRepository;
-import org.springframework.http.ResponseEntity;
+import api.biblioteca.repositories.ObraRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class LivroService {
-    LivroRepository livroRepository;
+    private final LivroRepository livroRepository;
+    private final ObraRepository obraRepository;
 
-    public LivroService(LivroRepository livroRepository){
+    public LivroService(LivroRepository livroRepository, ObraRepository obraRepository){
         this.livroRepository = livroRepository;
+        this.obraRepository = obraRepository;
     }
 
     public List<Livro> listarTodos() {
@@ -24,20 +27,19 @@ public class LivroService {
     }
 
     public Livro salvar(Livro livro) {
-
-
-        return null;
+        Obra obra = obraRepository.findById(livro.getObra().getIdObra()).orElseThrow(() -> new RuntimeException("Obra nao encontrada."));
+        livro.setObra(obra);
+        return livroRepository.save(livro);
     }
 
-    public Livro atualizar(Livro livro) {
+    public Livro atualizar(Livro request) {
+        Livro livro = livroRepository.findById(request.getIdLivro()).orElseThrow(() -> new RuntimeException("Livro nao encontrado."));
+        Obra obra = obraRepository.findById(request.getObra().getIdObra()).orElseThrow(() -> new RuntimeException("Obra nao encontrada."));
 
+        livro.setObra(obra);
+        livro.setTipoLivro(request.getTipoLivro());
+        livro.setStatus(request.getStatus());
 
-        return null;
-    }
-
-    public Livro listarPorObra(Integer idObra) {
-
-
-        return null;
+        return livroRepository.save(livro);
     }
 }
