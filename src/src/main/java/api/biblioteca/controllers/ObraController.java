@@ -61,24 +61,6 @@ public class ObraController {
         }
     }
 
-    @GetMapping("/obra/fila/{id}")
-    public ResponseEntity<?> listarFilaDaObra(@PathVariable int id) {
-        try {
-            return ResponseEntity.ok(filaLocacaoService.listarPorObra(id));
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
-        }
-    }
-
-    @GetMapping("/obra/locacao/{id}")
-    public ResponseEntity<?> listarLocacoesDaObra(@PathVariable Long id) {
-        try {
-            return ResponseEntity.ok(locacaoService.listarPorObra(id));
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
-        }
-    }
-
     @PutMapping("/obra/inativar/{id}")
     public ResponseEntity<?> inativarObra(@PathVariable Integer id) {
         try {
@@ -88,10 +70,28 @@ public class ObraController {
         }
     }
 
-    @GetMapping("/obra/livro/{id}")
-    public ResponseEntity<?> listarLivrosDaObra(@PathVariable Long id) {
+    @GetMapping("/obra/fila/{id}")
+    public ResponseEntity<?> listarFilaDaObra(@PathVariable int id) {
         try {
-            return ResponseEntity.ok(livroService.listarPorObra(id));
+            return ResponseEntity.ok(obraService.listarFilaDaObra(id));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+    }
+
+    @GetMapping("/obra/livro/{id}")
+    public ResponseEntity<?> listarLivrosDaObra(@PathVariable Integer id) {
+        try {
+            return ResponseEntity.ok(obraService.listarLivrosDaObra(id));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+    }
+
+    @GetMapping("/obra/locacao/{id}")
+    public ResponseEntity<?> listarLocacoesDaObra(@PathVariable Long id) {
+        try {
+            return ResponseEntity.ok(locacaoService.listarPorObra(id));
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }

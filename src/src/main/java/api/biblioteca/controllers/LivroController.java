@@ -25,7 +25,7 @@ public class LivroController {
     }
 
     @GetMapping("/livro/{id}")
-    public ResponseEntity<?> buscarLivroPorId(@PathVariable Long id) {
+    public ResponseEntity<?> buscarLivroPorId(@PathVariable Integer id) {
         try {
             return ResponseEntity.ok(livroService.buscarPorId(id));
         } catch (Exception e) {

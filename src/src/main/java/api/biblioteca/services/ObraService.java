@@ -1,5 +1,7 @@
 package api.biblioteca.services;
 
+import api.biblioteca.models.FilaLocacao;
+import api.biblioteca.models.Livro;
 import api.biblioteca.models.Obra;
 import api.biblioteca.repositories.ObraRepository;
 import jakarta.validation.Valid;
@@ -67,5 +69,15 @@ public class ObraService {
         Obra obra = buscarPorId(id);
         obra.setAtivo(false);
         return obraRepository.save(obra);
+    }
+
+    public List<FilaLocacao> listarFilaDaObra(Integer id){
+        Obra obra = buscarPorId(id);
+        return obra.getFilaEspera();
+    }
+
+    public List<Livro> listarLivrosDaObra(Integer id){
+        Obra obra = buscarPorId(id);
+        return obra.getExemplares();
     }
 }
