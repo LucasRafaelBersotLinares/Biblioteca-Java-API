@@ -1,7 +1,10 @@
 package api.biblioteca.services;
 
 import api.biblioteca.controllers.FilaController.EntrarFilaRequest;
-import api.biblioteca.models.FilaLocacao;
+import api.biblioteca.models.*;
+import api.biblioteca.repositories.FilaLocacaoRepository;
+import api.biblioteca.repositories.LivroRepository;
+import api.biblioteca.repositories.UsuarioRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
@@ -9,16 +12,30 @@ import java.util.List;
 
 @Service
 public class FilaLocacaoService {
+    private final FilaLocacaoRepository filaLocacaoRepository;
+    private final LivroRepository livroRepository;
+    private final UsuarioRepository usuarioRepository;
 
-    public List<FilaLocacao> listarPorObra(int idObra) {
-        return null;
+    public FilaLocacaoService(FilaLocacaoRepository filaLocacaoRepository, LivroRepository livroRepository, UsuarioRepository usuarioRepository) {
+        this.filaLocacaoRepository = filaLocacaoRepository;
+        this.livroRepository = livroRepository;
+        this.usuarioRepository = usuarioRepository;
     }
 
-    public FilaLocacao listarPorUsuario(int idUsuario) {
-        return null;
-    }
+    public FilaLocacao entrarFila(int idLivro, EntrarFilaRequest request) {
+        Livro livro = livroRepository.findById(idLivro).orElseThrow(() -> new RuntimeException("Livro nao encontrado."));
+        Usuario usuario = usuarioRepository.findById(request.idCliente()).orElseThrow(() -> new RuntimeException("Usuario nao encontrado."));
 
-    public FilaLocacao entrarFilaPorLivro(int idLivro, EntrarFilaRequest request) {
-        return null;
+        TipoLivro tipo = TipoLivro.valueOf(request.tipoObra());
+        boolean existeDisponivel = livroRepository.existsByObraIdObraAndTipoLivroAndStatus(livro.getObra().getIdObra(), tipo, StatusLivro.DISPONIVEL);
+        if (existeDisponivel) {throw new RuntimeException("Existem exemplares disponiveis. Nao e necessario entrar na fila.");}
+
+        FilaLocacao fila = new FilaLocacao();
+
+        fila.setObra(livro.getObra());
+        fila.setUsuario(usuario);
+        fila.setTipoObra(request.tipoObra());
+
+        return filaLocacaoRepository.save(fila);
     }
 }
