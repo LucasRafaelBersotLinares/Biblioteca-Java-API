@@ -57,6 +57,10 @@ public class Usuario {
         this.ativo = true;
     }
 
+    public boolean isAtivo() {return ativo;}
+
+    public void setAtivo(boolean ativo) {this.ativo = ativo;}
+
     public int getIdUsuario() {
         return idUsuario;
     }

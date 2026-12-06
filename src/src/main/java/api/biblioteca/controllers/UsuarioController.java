@@ -51,7 +51,7 @@ public class UsuarioController {
     @GetMapping("/perfil/locacao/{id}")
     public ResponseEntity<?> listarLocacoesPorUsuario(@PathVariable int id) {
         try {
-            return ResponseEntity.ok(locacaoService.listarPorUsuario(id));
+            return ResponseEntity.ok(usuarioService.listarLocacoesPorUsuario(id));
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
@@ -60,7 +60,7 @@ public class UsuarioController {
     @GetMapping("/perfil/fila/{id}")
     public ResponseEntity<?> listarFilaPorUsuario(@PathVariable int id) {
         try {
-            return ResponseEntity.ok(filaLocacaoService.listarPorUsuario(id));
+            return ResponseEntity.ok(usuarioService.listarFilaPorUsuario(id));
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
