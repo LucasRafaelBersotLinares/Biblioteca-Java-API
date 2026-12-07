@@ -1,13 +1,13 @@
 package api.biblioteca.controllers;
 import api.biblioteca.models.Obra;
-import api.biblioteca.services.FilaLocacaoService;
-import api.biblioteca.services.LivroService;
-import api.biblioteca.services.LocacaoService;
-import api.biblioteca.services.ObraService;
+import api.biblioteca.services.*;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import api.biblioteca.models.Usuario;
+import api.biblioteca.repositories.UsuarioRepository;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 @RestController
 @RequestMapping("/api")
@@ -17,16 +17,22 @@ public class ObraController {
     private final FilaLocacaoService filaLocacaoService;
     private final LocacaoService locacaoService;
     private final LivroService livroService;
+    private final AuthService authService;
 
-    public ObraController(ObraService obraService, FilaLocacaoService filaLocacaoService, LocacaoService locacaoService, LivroService livroService) {
+    public ObraController(ObraService obraService, FilaLocacaoService filaLocacaoService, LocacaoService locacaoService, LivroService livroService, AuthService authService) {
         this.obraService = obraService;
         this.filaLocacaoService = filaLocacaoService;
         this.locacaoService = locacaoService;
         this.livroService = livroService;
+        this.authService = authService;
     }
 
     @GetMapping("/obras")
-    public ResponseEntity<?> listarObras() {
+    public ResponseEntity<?> listarObras(@RequestHeader(value = "Authorization", required = false) String authorization) {
+        if (!authService.validarToken(authorization)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("Token inválido ou usuário inativo.");
+        }
         try {
             return ResponseEntity.ok(obraService.listarTodas());
         } catch (Exception e) {
@@ -35,7 +41,11 @@ public class ObraController {
     }
 
     @PostMapping("/obra/")
-    public ResponseEntity<?> criarObra(@Valid @RequestBody Obra obra) {
+    public ResponseEntity<?> criarObra(@RequestHeader(value = "Authorization", required = false) String authorization, @Valid @RequestBody Obra obra) {
+        if (!authService.validarToken(authorization)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("Token inválido ou usuário inativo.");
+        }
         try {
             return ResponseEntity.status(HttpStatus.CREATED).body(obraService.salvar(obra));
         } catch (Exception e) {
@@ -44,7 +54,11 @@ public class ObraController {
     }
 
     @GetMapping("/obra/{id}")
-    public ResponseEntity<?> buscarObraPorId(@PathVariable Integer id) {
+    public ResponseEntity<?> buscarObraPorId(@RequestHeader(value = "Authorization", required = false) String authorization, @PathVariable Integer id) {
+        if (!authService.validarToken(authorization)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("Token inválido ou usuário inativo.");
+        }
         try {
             return ResponseEntity.ok(obraService.buscarPorId(id));
         } catch (Exception e) {
@@ -53,7 +67,11 @@ public class ObraController {
     }
 
     @PutMapping("/obra/")
-    public ResponseEntity<?> atualizarObra(@Valid @RequestBody Obra obra) {
+    public ResponseEntity<?> atualizarObra(@RequestHeader(value = "Authorization", required = false) String authorization, @Valid @RequestBody Obra obra) {
+        if (!authService.validarToken(authorization)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("Token inválido ou usuário inativo.");
+        }
         try {
             return ResponseEntity.ok(obraService.atualizar(obra));
         } catch (Exception e) {
@@ -62,7 +80,11 @@ public class ObraController {
     }
 
     @PutMapping("/obra/inativar/{id}")
-    public ResponseEntity<?> inativarObra(@PathVariable Integer id) {
+    public ResponseEntity<?> inativarObra(@RequestHeader(value = "Authorization", required = false) String authorization, @PathVariable Integer id) {
+        if (!authService.validarToken(authorization)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("Token inválido ou usuário inativo.");
+        }
         try {
             return ResponseEntity.ok(obraService.inativar(id));
         } catch (Exception e) {
@@ -71,7 +93,11 @@ public class ObraController {
     }
 
     @GetMapping("/obra/fila/{id}")
-    public ResponseEntity<?> listarFilaDaObra(@PathVariable int id) {
+    public ResponseEntity<?> listarFilaDaObra(@RequestHeader(value = "Authorization", required = false) String authorization, @PathVariable int id) {
+        if (!authService.validarToken(authorization)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("Token inválido ou usuário inativo.");
+        }
         try {
             return ResponseEntity.ok(obraService.listarFilaDaObra(id));
         } catch (Exception e) {
@@ -80,7 +106,11 @@ public class ObraController {
     }
 
     @GetMapping("/obra/livro/{id}")
-    public ResponseEntity<?> listarLivrosDaObra(@PathVariable Integer id) {
+    public ResponseEntity<?> listarLivrosDaObra(@RequestHeader(value = "Authorization", required = false) String authorization, @PathVariable Integer id) {
+        if (!authService.validarToken(authorization)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("Token inválido ou usuário inativo.");
+        }
         try {
             return ResponseEntity.ok(obraService.listarLivrosDaObra(id));
         } catch (Exception e) {
@@ -89,7 +119,11 @@ public class ObraController {
     }
 
     @GetMapping("/obra/locacao/{id}")
-    public ResponseEntity<?> listarLocacoesDaObra(@PathVariable Long id) {
+    public ResponseEntity<?> listarLocacoesDaObra(@RequestHeader(value = "Authorization", required = false) String authorization, @PathVariable Long id) {
+        if (!authService.validarToken(authorization)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("Token inválido ou usuário inativo.");
+        }
         try {
             return ResponseEntity.ok(locacaoService.listarPorObra(id));
         } catch (Exception e) {

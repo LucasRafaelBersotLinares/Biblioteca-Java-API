@@ -35,5 +35,18 @@ public class AuthService {
         usuario.setToken(null);
         usuarioRepository.save(usuario);
     }
+
+    public boolean validarToken(String authorization) {
+
+        if (authorization == null || !authorization.startsWith("Bearer ")) {
+            return false;
+        }
+
+        String token = authorization.substring(7);
+
+        Usuario usuario = usuarioRepository.findByToken(token).orElse(null);
+
+        return usuario != null && usuario.isAtivo();
+    }
 }
 
