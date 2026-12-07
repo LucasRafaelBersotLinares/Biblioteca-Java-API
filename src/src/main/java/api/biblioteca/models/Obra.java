@@ -1,5 +1,6 @@
 package api.biblioteca.models;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -63,9 +64,11 @@ public class Obra {
     @Column(nullable = false)
     private boolean ativo = true;
 
+    @JsonManagedReference("obra-fila")
     @OneToMany(mappedBy = "obra")
     private List<FilaLocacao> filaEspera = new ArrayList<>();
 
+    @JsonManagedReference("obra-exemplar")
     @OneToMany(mappedBy = "obra")
     private List<Livro> exemplares = new ArrayList<>();
 

@@ -1,5 +1,6 @@
 package api.biblioteca.services;
 
+import api.biblioteca.controllers.LivroController;
 import api.biblioteca.models.Livro;
 import api.biblioteca.models.Obra;
 import api.biblioteca.repositories.LivroRepository;
@@ -26,19 +27,22 @@ public class LivroService {
         return livroRepository.findById(id).orElseThrow(() -> new RuntimeException("Nao existe livro com este ID."));
     }
 
-    public Livro salvar(Livro livro) {
-        Obra obra = obraRepository.findById(livro.getObra().getIdObra()).orElseThrow(() -> new RuntimeException("Obra nao encontrada."));
+    public Livro salvar(LivroController.CriarLivroRequest request) {
+        Obra obra = obraRepository.findById(request.idObra()).orElseThrow(() -> new RuntimeException("Obra nao encontrada."));
+        Livro livro = new Livro();
         livro.setObra(obra);
+        livro.setStatus(request.statusLivro());
+        livro.setTipoLivro(request.tipoLivro());
         return livroRepository.save(livro);
     }
 
-    public Livro atualizar(Livro request) {
-        Livro livro = livroRepository.findById(request.getIdLivro()).orElseThrow(() -> new RuntimeException("Livro nao encontrado."));
-        Obra obra = obraRepository.findById(request.getObra().getIdObra()).orElseThrow(() -> new RuntimeException("Obra nao encontrada."));
+    public Livro atualizar(LivroController.AtualizarLivroRequest request) {
+        Livro livro = livroRepository.findById(request.idLivro()).orElseThrow(() -> new RuntimeException("Livro nao encontrado."));
+        Obra obra = obraRepository.findById(request.idObra()).orElseThrow(() -> new RuntimeException("Obra nao encontrada."));
 
         livro.setObra(obra);
-        livro.setTipoLivro(request.getTipoLivro());
-        livro.setStatus(request.getStatus());
+        livro.setTipoLivro(request.tipoLivro());
+        livro.setStatus(request.statusLivro());
 
         return livroRepository.save(livro);
     }

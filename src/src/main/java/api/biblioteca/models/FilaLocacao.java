@@ -1,5 +1,6 @@
 package api.biblioteca.models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 
@@ -11,10 +12,12 @@ public class FilaLocacao {
     @Column
     private int filaLocacaoId;
 
+    @JsonBackReference("usuario-fila")
     @ManyToOne
     @JoinColumn(name = "idUsuario", nullable = false)
     private Usuario usuario;
 
+    @JsonBackReference("obra-fila")
     @ManyToOne
     @JoinColumn(name = "idObra", nullable = false)
     private Obra obra;

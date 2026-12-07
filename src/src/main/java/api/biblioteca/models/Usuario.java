@@ -1,5 +1,6 @@
 package api.biblioteca.models;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -43,6 +44,7 @@ public class Usuario {
     @OneToMany(mappedBy = "usuario")
     private List<Locacao> locacoes = new ArrayList<>();
 
+    @JsonManagedReference("usuario-fila")
     @OneToMany(mappedBy = "usuario")
     private List<FilaLocacao> filasReserva = new ArrayList<>();
 
