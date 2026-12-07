@@ -6,6 +6,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+@RestController
+@RequestMapping("/api")
 public class FilaController {
     public record EntrarFilaRequest(Integer idCliente, String tipoObra) {}
     private final FilaLocacaoService filaLocacaoService;
