@@ -3,10 +3,10 @@ package api.biblioteca.controllers;
 import api.biblioteca.services.RelatorioService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
+@RequestMapping("/relatorio")
 public class RelatorioController {
 
     private final RelatorioService relatorioService;
@@ -15,38 +15,11 @@ public class RelatorioController {
         this.relatorioService = relatorioService;
     }
 
-    @GetMapping({"/relatório/livro-mais-alugado", "/relatorio/livro-mais-alugado"})
-    public ResponseEntity<?> livroMaisAlugado() {
+    @GetMapping("/{tipo}")
+    public ResponseEntity<?> gerarRelatorio(@PathVariable String tipo) {
         try {
-            return ResponseEntity.ok(relatorioService.gerarMaisAlugados());
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
-        }
-    }
-
-    @GetMapping({"/relatório/usuarios-ativos", "/relatorio/usuarios-ativos"})
-    public ResponseEntity<?> usuariosAtivos() {
-        try {
-            return ResponseEntity.ok(relatorioService.gerarUsuariosAtivos());
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
-        }
-    }
-
-    @GetMapping({"/relatório/inadimplencia", "/relatorio/inadimplencia"})
-    public ResponseEntity<?> inadimplencia() {
-        try {
-            return ResponseEntity.ok(relatorioService.gerarInadimplencia());
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
-        }
-    }
-
-    @GetMapping("/relatorio/movimentacao")
-    public ResponseEntity<?> movimentacao() {
-        try {
-            return ResponseEntity.ok(relatorioService.gerarMovimentacaoAcervo());
-        } catch (Exception e) {
+            return ResponseEntity.ok(relatorioService.gerar(tipo));
+        } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }

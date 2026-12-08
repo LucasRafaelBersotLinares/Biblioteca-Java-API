@@ -1,26 +1,32 @@
 package api.biblioteca.services;
 
-import org.springframework.http.ResponseEntity;
+import api.biblioteca.relatorios.RelatorioBase;
+import api.biblioteca.relatorios.RelatorioResponse;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Service
 public class RelatorioService {
 
-    public ResponseEntity<Object> gerarMaisAlugados() {
-        return ResponseEntity.ok("Relatório: Livros e obras mais alugados");
+    private final Map<String, RelatorioBase<?>> relatoriosPorChave;
+
+    public RelatorioService(List<RelatorioBase<?>> relatorios) {
+        this.relatoriosPorChave = relatorios.stream()
+                .collect(Collectors.toMap(
+                        RelatorioBase::getChave,
+                        Function.identity()
+                ));
     }
 
-    public ResponseEntity<Object> gerarUsuariosAtivos() {
-        return ResponseEntity.ok("Relatório: Usuários mais ativos do sistema");
-    }
-
-    public ResponseEntity<Object> gerarInadimplencia() {
-        return ResponseEntity.ok("Relatório: Locações em atraso e pendências financeiras");
-    }
-
-    public ResponseEntity<Object> gerarMovimentacaoAcervo() {
-        return ResponseEntity.ok(Map.of("retiradas", 120, "devolucoes", 110, "reservas", 15));
+    public RelatorioResponse<?> gerar(String tipo) {
+        RelatorioBase<?> relatorio = relatoriosPorChave.get(tipo);
+        if (relatorio == null) {
+            throw new IllegalArgumentException("Tipo de relatório não encontrado: " + tipo);
+        }
+        return relatorio.executar();
     }
 }
