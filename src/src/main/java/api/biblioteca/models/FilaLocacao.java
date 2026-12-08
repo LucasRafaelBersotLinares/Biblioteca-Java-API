@@ -25,17 +25,17 @@ public class FilaLocacao {
     @Column
     private int dataAviso;
 
-    @NotBlank(message = "Fila locacao precisa ter um tipo definido.")
-    @Column
-    private String tipoObra;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private TipoLivro tipoLivro;
 
     public FilaLocacao(){}
 
-    public FilaLocacao(Usuario usuario, Obra obra, int dataAviso, String tipoObra) {
+    public FilaLocacao(Usuario usuario, Obra obra, int dataAviso, TipoLivro tipoLivro) {
         this.usuario = usuario;
         this.obra = obra;
         this.dataAviso = dataAviso;
-        this.tipoObra = tipoObra;
+        this.tipoLivro = tipoLivro;
     }
 
     public int getId() {
@@ -67,11 +67,11 @@ public class FilaLocacao {
         this.dataAviso = dataAviso;
     }
 
-    public String getTipoObra() {
-        return tipoObra;
+    public TipoLivro getTipoObra() {
+        return tipoLivro;
     }
 
-    public void setTipoObra(String tipoObra) {
-        this.tipoObra = tipoObra;
+    public void setTipoObra(TipoLivro tipoLivro) {
+        this.tipoLivro = tipoLivro;
     }
 }

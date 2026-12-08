@@ -1,6 +1,7 @@
 package api.biblioteca.controllers;
 
 import api.biblioteca.models.FilaLocacao;
+import api.biblioteca.models.TipoLivro;
 import api.biblioteca.services.AuthService;
 import api.biblioteca.services.FilaLocacaoService;
 import org.springframework.http.HttpStatus;
@@ -13,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 @RestController
 @RequestMapping("/api")
 public class FilaController {
-    public record EntrarFilaRequest(Integer idCliente, String tipoObra) {}
+    public record EntrarFilaRequest(Integer idCliente, TipoLivro tipoObra) {}
     private final FilaLocacaoService filaLocacaoService;
     private final AuthService authService;
 

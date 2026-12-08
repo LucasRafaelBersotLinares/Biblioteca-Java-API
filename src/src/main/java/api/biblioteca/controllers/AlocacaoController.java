@@ -66,7 +66,7 @@ public class AlocacaoController {
     @PostMapping("/alocar/devolver")
     public ResponseEntity<?> devolver(@RequestBody int id) {
         try {
-            Locacao locacao = locacaoService.devolver(id);
+            LocacaoService.DevolucaoResponse locacao = locacaoService.devolver(id);
             return ResponseEntity.ok(locacao);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());

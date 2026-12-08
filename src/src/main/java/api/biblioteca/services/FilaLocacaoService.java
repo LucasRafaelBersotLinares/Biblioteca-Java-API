@@ -26,7 +26,7 @@ public class FilaLocacaoService {
         Livro livro = livroRepository.findById(idLivro).orElseThrow(() -> new RuntimeException("Livro nao encontrado."));
         Usuario usuario = usuarioRepository.findById(request.idCliente()).orElseThrow(() -> new RuntimeException("Usuario nao encontrado."));
 
-        TipoLivro tipo = TipoLivro.valueOf(request.tipoObra());
+        TipoLivro tipo = request.tipoObra();
         boolean existeDisponivel = livroRepository.existsByObraIdObraAndTipoLivroAndStatus(livro.getObra().getIdObra(), tipo, StatusLivro.DISPONIVEL);
         if (existeDisponivel) {throw new RuntimeException("Existem exemplares disponiveis. Nao e necessario entrar na fila.");}
 

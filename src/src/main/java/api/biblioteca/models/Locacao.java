@@ -137,4 +137,11 @@ public class Locacao {
         this.tipoAlocacao = tipoAlocacao;
     }
 
+    public int getidObra(){
+        return this.idObra;
+    }
+
+    public void setidObra(int idObra){
+        this.idObra = idObra;
+    }
 }
