@@ -23,7 +23,7 @@ public class AlocacaoController {
 
     public record AlocarRequest(Integer idCliente,int idObra, TipoLivro tipoLivro) {}
 
-    @GetMapping("/alocacoes")
+    @GetMapping("/api/alocacoes")
     public ResponseEntity<?> listarAlocacoes() {
         try {
             List<Locacao> locacoes = locacaoService.listarTodas();
@@ -33,7 +33,7 @@ public class AlocacaoController {
         }
     }
 
-    @GetMapping("/alocacao/{id}")
+    @GetMapping("/api/alocacao/{id}")
     public ResponseEntity<?> buscarAlocacaoPorId(@PathVariable int id) {
         try {
             Locacao locacao = locacaoService.buscarPorId(id);
@@ -43,7 +43,7 @@ public class AlocacaoController {
         }
     }
 
-    @PostMapping("/alocar")
+    @PostMapping("/api/alocar")
     public ResponseEntity<?> alocar(@RequestBody AlocarRequest request) {
         try {
             Locacao locacao = locacaoService.alocar(request);
@@ -53,7 +53,7 @@ public class AlocacaoController {
         }
     }
 
-    @PostMapping("/alocar/renovar")
+    @PostMapping("/api/alocar/renovar")
     public ResponseEntity<?> renovar(@RequestBody int id) {
         try {
             Locacao locacao = locacaoService.renovar(id);
@@ -63,7 +63,7 @@ public class AlocacaoController {
         }
     }
 
-    @PostMapping("/alocar/devolver")
+    @PostMapping("/api/alocar/devolver")
     public ResponseEntity<?> devolver(@RequestBody int id) {
         try {
             LocacaoService.DevolucaoResponse locacao = locacaoService.devolver(id);

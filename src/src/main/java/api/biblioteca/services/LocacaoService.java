@@ -75,6 +75,9 @@ public class LocacaoService {
 
         Locacao locacao = new Locacao();
         locacao.setUsuario(usuario);
+        locacao.setNumeroRenovacao(0);
+        locacao.setTipoAlocacao("Fisica");
+        locacao.setidObra(request.idObra());
         locacao.setLivro(livroEscolhido);
         locacao.setDataLocacao(LocalDate.now());
         locacao.setDataPrevistaDevolucao(LocalDate.now().plusDays(7));
@@ -108,7 +111,7 @@ public class LocacaoService {
         }
 
         boolean existeFila = filaLocacaoRepository
-                .findFirstByObra_IdObraAndTipoObraOrderByFilaLocacaoIdAsc(obra.getIdObra(), livro.getTipoLivro())
+                .findFirstByObra_IdObraAndTipoLivroOrderByFilaLocacaoIdAsc(obra.getIdObra(), livro.getTipoLivro())
                 .isPresent();
 
         if (existeFila) {
@@ -151,7 +154,7 @@ public class LocacaoService {
         Livro livro = locacao.getLivro();
 
         FilaLocacao proximoDaFila = filaLocacaoRepository
-                .findFirstByObra_IdObraAndTipoObraOrderByFilaLocacaoIdAsc(obra.getIdObra(), livro.getTipoLivro())
+                .findFirstByObra_IdObraAndTipoLivroOrderByFilaLocacaoIdAsc(obra.getIdObra(), livro.getTipoLivro())
                 .orElse(null);
 
         if(proximoDaFila == null)
