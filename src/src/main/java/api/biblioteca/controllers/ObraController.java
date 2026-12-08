@@ -119,7 +119,7 @@ public class ObraController {
     }
 
     @GetMapping("/obra/locacao/{id}")
-    public ResponseEntity<?> listarLocacoesDaObra(@RequestHeader(value = "Authorization", required = false) String authorization, @PathVariable Long id) {
+    public ResponseEntity<?> listarLocacoesDaObra(@RequestHeader(value = "Authorization", required = false) String authorization, @PathVariable int id) {
         if (!authService.validarToken(authorization)) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body("Token inválido ou usuário inativo.");

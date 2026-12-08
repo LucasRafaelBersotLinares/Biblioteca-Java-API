@@ -4,6 +4,9 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+import javax.xml.crypto.Data;
+import java.time.LocalDate;
+
 @Entity
 @Table(name = "Locacao")
 public class Locacao {
@@ -11,7 +14,7 @@ public class Locacao {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column
-    private Long idLocacao;
+    private int idLocacao;
 
     @ManyToOne
     @JoinColumn(name = "idUsuario", nullable = false)
@@ -23,21 +26,25 @@ public class Locacao {
 
     @NotNull(message = "Locacao precisa ter uma data.")
     @Column
-    private int dataLocacao;
+    private LocalDate dataLocacao;
 
     @NotNull(message = "Locacao precisa ter um numero de renovacao.")
     @Column
     private Integer numeroRenovacao;
 
+    @NotNull(message = "Locacao precisa ter o ID da obra.")
+    @Column
+    private Integer idObra;
+
     @NotNull(message = "Locacao precisa ter uma data de devolucao prevista.")
     @Column
-    private int dataPrevistaDevolucao;
+    private LocalDate dataPrevistaDevolucao;
 
     @Column
-    private int dataDevolucao;
+    private LocalDate dataDevolucao;
 
     @Column
-    private int dataRetirada;
+    private LocalDate dataRetirada;
 
     @NotBlank(message = "Locacao precisa ter um tipo definido.")
     @Column(nullable = false)
@@ -45,10 +52,11 @@ public class Locacao {
 
     public Locacao(){}
 
-    public Locacao(Long idLocacao, Usuario usuario, Livro livro, int dataLocacao, Integer numeroRenovacao, int dataPrevistaDevolucao, int dataDevolucao, int dataRetirada, String tipoAlocacao, String tipoRetirada) {
+    public Locacao(int idLocacao, int idObra, Usuario usuario, Livro livro, LocalDate dataLocacao, Integer numeroRenovacao, LocalDate dataPrevistaDevolucao, LocalDate dataDevolucao, LocalDate dataRetirada, String tipoAlocacao, String tipoRetirada) {
         this.idLocacao = idLocacao;
         this.usuario = usuario;
         this.livro = livro;
+        this.idObra = idObra;
         this.dataLocacao = dataLocacao;
         this.numeroRenovacao = numeroRenovacao;
         this.dataPrevistaDevolucao = dataPrevistaDevolucao;
@@ -57,11 +65,11 @@ public class Locacao {
         this.tipoAlocacao = tipoAlocacao;
     }
 
-    public Long getIdLocacao() {
+    public int getIdLocacao() {
         return idLocacao;
     }
 
-    public void setIdLocacao(Long idLocacao) {
+    public void setIdLocacao(int idLocacao) {
         this.idLocacao = idLocacao;
     }
 
@@ -81,11 +89,11 @@ public class Locacao {
         this.livro = livro;
     }
 
-    public int getDataLocacao() {
+    public LocalDate getDateLocacao() {
         return dataLocacao;
     }
 
-    public void setDataLocacao(int dataLocacao) {
+    public void setDataLocacao(LocalDate dataLocacao) {
         this.dataLocacao = dataLocacao;
     }
 
@@ -97,27 +105,27 @@ public class Locacao {
         this.numeroRenovacao = numeroRenovacao;
     }
 
-    public int getDataPrevistaDevolucao() {
+    public LocalDate getDataPrevistaDevolucao() {
         return dataPrevistaDevolucao;
     }
 
-    public void setDataPrevistaDevolucao(int dataPrevistaDevolucao) {
+    public void setDataPrevistaDevolucao(LocalDate dataPrevistaDevolucao) {
         this.dataPrevistaDevolucao = dataPrevistaDevolucao;
     }
 
-    public int getDataDevolucao() {
+    public LocalDate getDataDevolucao() {
         return dataDevolucao;
     }
 
-    public void setDataDevolucao(int dataDevolucao) {
+    public void setDataDevolucao(LocalDate dataDevolucao) {
         this.dataDevolucao = dataDevolucao;
     }
 
-    public int getDataRetirada() {
+    public LocalDate getDataRetirada() {
         return dataRetirada;
     }
 
-    public void setDataRetirada(int dataRetirada) {
+    public void setDataRetirada(LocalDate dataRetirada) {
         this.dataRetirada = dataRetirada;
     }
 

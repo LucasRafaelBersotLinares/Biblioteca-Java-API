@@ -1,7 +1,11 @@
 package api.biblioteca.controllers;
 
 import api.biblioteca.models.Locacao;
+import api.biblioteca.models.Obra;
+import api.biblioteca.models.TipoLivro;
 import api.biblioteca.services.LocacaoService;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,7 +21,7 @@ public class AlocacaoController {
         this.locacaoService = locacaoService;
     }
 
-    public record AlocarRequest(Long idCliente, Long idLivro, String tipoAlocacao, String tipoRetirada) {}
+    public record AlocarRequest(Integer idCliente,int idObra, TipoLivro tipoLivro) {}
 
     @GetMapping("/alocacoes")
     public ResponseEntity<?> listarAlocacoes() {
@@ -30,7 +34,7 @@ public class AlocacaoController {
     }
 
     @GetMapping("/alocacao/{id}")
-    public ResponseEntity<?> buscarAlocacaoPorId(@PathVariable Long id) {
+    public ResponseEntity<?> buscarAlocacaoPorId(@PathVariable int id) {
         try {
             Locacao locacao = locacaoService.buscarPorId(id);
             return ResponseEntity.ok(locacao);
