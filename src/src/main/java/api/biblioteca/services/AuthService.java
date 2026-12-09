@@ -1,5 +1,6 @@
 package api.biblioteca.services;
 
+import api.biblioteca.models.TipoUsuario;
 import api.biblioteca.models.Usuario;
 import api.biblioteca.repositories.UsuarioRepository;
 import org.springframework.stereotype.Service;
@@ -47,6 +48,12 @@ public class AuthService {
         Usuario usuario = usuarioRepository.findByToken(token).orElse(null);
 
         return usuario != null && usuario.isAtivo();
+    }
+
+    public boolean validarADM(String authorization) {
+        String token = authorization.substring(7);
+        Usuario usuario = usuarioRepository.findByToken(token).orElse(null);
+        return usuario.getTipoUsuario() == TipoUsuario.ADMINISTRADOR;
     }
 }
 
