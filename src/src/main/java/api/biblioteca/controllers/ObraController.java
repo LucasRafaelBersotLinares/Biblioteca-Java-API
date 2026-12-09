@@ -46,6 +46,7 @@ public class ObraController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body("Token inválido ou usuário inativo.");
         }
+        if (!authService.validarADM(authorization)){ return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Rota Administrativa."); }
         try {
             return ResponseEntity.status(HttpStatus.CREATED).body(obraService.salvar(obra));
         } catch (Exception e) {
@@ -72,6 +73,7 @@ public class ObraController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body("Token inválido ou usuário inativo.");
         }
+        if (!authService.validarADM(authorization)){ return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Rota Administrativa."); }
         try {
             return ResponseEntity.ok(obraService.atualizar(obra));
         } catch (Exception e) {
