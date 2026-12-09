@@ -3,6 +3,7 @@ package api.biblioteca.services;
 import api.biblioteca.controllers.AlocacaoController.AlocarRequest;
 import api.biblioteca.models.*;
 import api.biblioteca.repositories.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,6 +19,9 @@ public class LocacaoService {
     private final LivroRepository livroRepository;
     private final ObraRepository obraRepository;
     private  final FilaLocacaoRepository filaLocacaoRepository;
+
+    @Autowired
+    private NotificacaoService notificacaoService;
 
     public LocacaoService(LocacaoRepository locacaoRepository, FilaLocacaoRepository filaLocacaoRepository, ObraRepository obraRepository, UsuarioRepository usuarioRepository, LivroRepository livroRepository) {
         this.locacaoRepository = locacaoRepository;
@@ -82,13 +86,12 @@ public class LocacaoService {
         locacao.setDataLocacao(LocalDate.now());
         locacao.setDataPrevistaDevolucao(LocalDate.now().plusDays(7));
 
-
+        notificacaoService.criarNotificacao(usuario.getIdUsuario(), "Você realizou a locação do livro: " + livroEscolhido.getObra().getTitulo());
         return locacaoRepository.save(locacao);
     }
 
     public Locacao renovar(int id) {
-        Locacao locacao = locacaoRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Locação não encontrada: " + id));
+        Locacao locacao = locacaoRepository.findById(id).orElseThrow(() -> new RuntimeException("Locação não encontrada: " + id));
 
         if (locacao.getDataDevolucao() != null) {
             throw new IllegalStateException("Não é possível renovar uma locação já devolvida.");
@@ -127,6 +130,7 @@ public class LocacaoService {
         Integer renovacoesAtuais = locacao.getNumeroRenovacao();
         locacao.setNumeroRenovacao(renovacoesAtuais +1 );
 
+        notificacaoService.criarNotificacao(locacao.getUsuario().getIdUsuario(), "Você realizou a renovação do livro: " + locacao.getLivro().getObra().getTitulo());
         return locacaoRepository.save(locacao);
     }
 
@@ -173,6 +177,7 @@ public class LocacaoService {
 
         Locacao locacaoSalva = locacaoRepository.save(locacao);
 
+        notificacaoService.criarNotificacao(locacao.getUsuario().getIdUsuario(), "Você realizou a devolução do livro: " + locacao.getLivro().getObra().getTitulo());
         return new DevolucaoResponse(locacaoSalva, multa, diasAtraso);
     }
 
