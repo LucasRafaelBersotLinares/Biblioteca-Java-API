@@ -44,7 +44,7 @@ public class RelatorioInadimplencia extends RelatorioBase<RelatorioInadimplencia
                 .filter(l -> l.getDataPrevistaDevolucao() != null && l.getDataPrevistaDevolucao().isBefore(hoje))
                 .map(l -> new InadimplenciaDTO(
                         l.getIdLocacao(),
-                        l.getUsuario() != null ? l.getUsuario().getIdUsuario() : null, // ajuste ao getter real de Usuario
+                        l.getUsuario() != null ? l.getUsuario().getIdUsuario() : null,
                         l.getDataPrevistaDevolucao(),
                         ChronoUnit.DAYS.between(l.getDataPrevistaDevolucao(), hoje)
                 ))
