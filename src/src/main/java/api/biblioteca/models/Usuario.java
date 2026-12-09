@@ -42,13 +42,12 @@ public class Usuario {
     @Column(nullable = false)
     private boolean ativo = true;
 
+    @JsonManagedReference("usuario-locacao")
     @OneToMany(mappedBy = "usuario")
-    @JsonIgnoreProperties("usuario")
     private List<Locacao> locacoes = new ArrayList<>();
 
     @JsonManagedReference("usuario-fila")
     @OneToMany(mappedBy = "usuario")
-    @JsonIgnoreProperties("usuario")
     private List<FilaLocacao> filasReserva = new ArrayList<>();
 
     public Usuario(){}

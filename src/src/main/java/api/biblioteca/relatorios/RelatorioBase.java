@@ -6,7 +6,7 @@ import java.util.List;
 public abstract class RelatorioBase<T> {
 
     public RelatorioResponse<T> executar() {
-        List<T> itens = buscarDados(); // Polimorfismo: chama a subclasse concreta
+        List<T> itens = buscarDados();
         return new RelatorioResponse<>(
                 getTitulo(),
                 LocalDateTime.now(),
